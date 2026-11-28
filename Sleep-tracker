@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трекер Сна</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #111; color: #eee; }
+        input { width: 100%; padding: 10px; margin: 5px 0; background: #222; border: 1px solid #444; color: white; }
+        button { width: 100%; padding: 15px; background: #3182ce; color: white; border: none; font-size: 18px; margin-top: 10px; }
+        #result { margin-top: 20px; padding: 15px; background: #222; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <h1>😴 Трекер Сна</h1>
+    <p>Введи, сколько часов ты спал каждый день:</p>
+    
+    <input type="number" id="пн" placeholder="Понедельник (часы)">
+    <input type="number" id="вт" placeholder="Вторник (часы)">
+    <input type="number" id="ср" placeholder="Среда (часы)">
+    <input type="number" id="чт" placeholder="Четверг (часы)">
+    <input type="number" id="пт" placeholder="Пятница (часы)">
+    <input type="number" id="сб" placeholder="Суббота (часы)">
+    <input type="number" id="вс" placeholder="Воскресенье (часы)">
+    
+    <button onclick="посчитать()">Посчитать</button>
+    
+    <div id="result"></div>
+
+    <script>
+        function посчитать() {
+            let сумма = 0;
+            сумма += Number(document.getElementById('пн').value) || 0;
+            сумма += Number(document.getElementById('вт').value) || 0;
+            сумма += Number(document.getElementById('ср').value) || 0;
+            сумма += Number(document.getElementById('чт').value) || 0;
+            сумма += Number(document.getElementById('пт').value) || 0;
+            сумма += Number(document.getElementById('сб').value) || 0;
+            сумма += Number(document.getElementById('вс').value) || 0;
+            
+            let норма = 56;
+            let результат = "";
+            
+            if (сумма < норма) {
+                let дефицит = норма - сумма;
+                результат = "Ты спал " + сумма + " ч. Дефицит: " + дефицит + " ч. Совет: добавь по " + (дефицит/7).toFixed(1) + " ч. в день.";
+            } else if (сумма > норма) {
+                let пересып = сумма - норма;
+                результат = "Ты спал " + сумма + " ч. Пересып: " + пересып + " ч. Совет: ложись и вставай в одно время.";
+            } else {
+                результат = "Идеально! Ты спал ровно " + норма + " часов.";
+            }
+            
+            document.getElementById('result').innerText = результат;
+        }
+    </script>
+</body>
+</html>
